@@ -22,3 +22,93 @@ greet()
 result: 'Hello!'
 
 
+* Return a function within a function:
+
+def hello(name = 'jose'):
+    print("The hello function is executed")
+    def greet():
+        return "\t this is greet function inside hello!"
+    def welcome():
+        return "\t this is welcome function inside hello!"
+    print("I am going to return a function")
+
+If we execute just "hello()", then we will get just the two prints as output since both greet and welcome function has the scope within function hello
+
+let's do this way:
+
+def hello(name = 'jose'):
+    print("The hello function is executed")
+    def greet():
+        return "\t this is greet function inside hello!"
+    def welcome():
+        return "\t this is welcome function inside hello!"
+    print("I am going to return a function")
+    print(greet())
+    print(welcome())
+
+Result:
+
+The hello function is executed
+ this is greet function inside hello!
+ this is welcome function inside hello!
+I am going to return a function
+
+
+Now let's assign the whole function to a variable and see how we are going to access both greet and welcome function:
+
+def hello(name = 'jose'):
+    print("The hello function is executed")
+    def greet():
+        return "\t this is greet function inside hello!"
+    def welcome():
+        return "\t this is welcome function inside hello!"
+    print("I am going to return a function")
+    if name == 'jose':
+       return greet
+    else:
+       return welcome
+
+
+Assign to a variable:
+
+my_new_func = hello('jose')
+
+execute the variable:
+
+my_new_func()
+
+Result:
+
+'\t this is greet function inside hello!'
+
+
+one more example:
+
+def cool():
+
+    def supercool():
+        return 'I am very cool'
+    return supercool
+
+some_func = cool()
+
+some_func()
+
+
+* Function as an argument in function:
+
+def hello():
+    print('hello Jose!')
+
+def other(some_other_func):
+    print("Inside Other function!")
+    return(some_other_func())
+
+Execution:
+
+other(hello)
+
+result:
+
+Inside Other function!
+hello Jose!
