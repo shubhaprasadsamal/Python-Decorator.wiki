@@ -112,3 +112,38 @@ result:
 
 Inside Other function!
 hello Jose!
+
+
+* Using decorator:
+
+def new_decorator(origin_func):
+    def wrap_func():
+        print("before decorator")
+        origin_func()
+        print("after decorator")
+    return wrap_func
+
+def func_needs_decorator():
+    print("I want to be decorated!!")
+
+assign_var = new _decorator(func_needs_decorator)
+
+assign_var()
+
+Result:
+
+before decorator
+I want to be decorated!!
+after decorator
+
+OR 
+
+@new _decorator
+func_needs_decorator()
+
+Result:
+
+before decorator
+I want to be decorated!!
+after decorator
+
